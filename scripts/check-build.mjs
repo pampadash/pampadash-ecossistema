@@ -1,0 +1,9 @@
+import {readFileSync,existsSync,readdirSync} from 'node:fs';import {tools} from '../src/catalog.mjs';import {releaseSettings,legalPages} from './release.mjs';import {resolve,dirname} from 'node:path';
+const read=p=>readFileSync('dist/'+p,'utf8'),release=process.argv.includes('--release'),html=read('index.html');
+for(const p of ['src/main.mjs','src/catalog.mjs','src/hero.mjs','src/hero-motion.mjs','hero.css','portal.css','base.css','reveal.js','favicon.svg','pampadash.svg','og.png','404.html',...legalPages.map(x=>x+'/index.html')])if(!existsSync('dist/'+p))throw Error('Ausente: '+p);
+for(const t of tools){if(!existsSync('dist/brands/'+t.brand+'.svg')||!html.includes(t.url))throw Error('Marca ou link ausente: '+t.id)}
+for(const p of ['index.html','404.html',...legalPages.map(s=>s+'/index.html')])for(const m of read(p).matchAll(/(?:href|src)="((?:\.\.?\/)[^"#]+)"/g)){if(!existsSync(resolve(dirname('dist/'+p),m[1])))throw Error('Recurso relativo ausente: '+p+' '+m[1]);}
+const png=readFileSync('dist/og.png');if(png.readUInt32BE(16)!==1200||png.readUInt32BE(20)!==630)throw Error('OG inválido');
+if(!release){if(!html.includes('noindex,nofollow')||!read('robots.txt').includes('Disallow: /')||read('sitemap.xml').includes('<loc>'))throw Error('Prévia indexável');for(const s of legalPages)if(!read(s+'/index.html').includes('MINUTA · NÃO VIGENTE'))throw Error('Minuta indevida');}
+else{const c=releaseSettings(JSON.parse(readFileSync('package.json')).version,JSON.parse(readFileSync('release-config.json')));if(html.includes('noindex')||!html.includes(`rel="canonical" href="${c.site}"`)||!read('sitemap.xml').includes(`<loc>${c.site}</loc>`)||!existsSync('dist/.nojekyll'))throw Error('SEO de produção inválido');for(const s of legalPages){const p=read(s+'/index.html');if(p.includes('MINUTA')||p.includes('pendente de confirmação'))throw Error('Documento jurídico pendente');}}
+console.log('Distribuição estática, links locais e SEO: OK.');

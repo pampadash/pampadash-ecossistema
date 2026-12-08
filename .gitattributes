@@ -1,0 +1,5 @@
+* text=auto eol=lf
+public/pampadash.svg -text
+public/brands/*.svg -text
+public/favicon.svg -text
+public/og.png -text

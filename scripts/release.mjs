@@ -1,0 +1,12 @@
+export function releaseSettings(version,config){
+ if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Somente versão estável pode gerar produção.');
+ if(!config||config.approved!==true||config.linksVerified!==true||config.legalApproved!==true||config.hostApproved!==true)throw Error('Aprovações de publicação, links, documentos e hospedagem são obrigatórias.');
+ let u;try{u=new URL(config.siteUrl)}catch{throw Error('URL pública inválida.');}
+ if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!/^([a-z0-9-]+)\.github\.io$/.test(u.hostname)||!/^\/(?:[a-zA-Z0-9._-]+\/)?$/.test(u.pathname))throw Error('Informe a URL HTTPS final do GitHub Pages, com / ao fim.');
+ if(typeof config.contactEmail!=='string'||!/^[-+a-zA-Z0-9._]+@[-a-zA-Z0-9.]+\.[a-zA-Z]{2,}$/.test(config.contactEmail))throw Error('Contato público válido obrigatório.');
+ if(typeof config.effectiveDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(config.effectiveDate)||Number.isNaN(Date.parse(config.effectiveDate))||new Date(config.effectiveDate).toISOString().slice(0,10)!==config.effectiveDate)throw Error('Data de vigência válida obrigatória.');
+ return {site:u.href,email:config.contactEmail,date:config.effectiveDate};
+}
+export const legalPages=['privacidade','termos','cookies'];
+export function productionHome(html,{site}){return html.replace('noindex,nofollow','index,follow').replace(' · Prévia</title>','</title>').replace('Candidata à publicação · Identidade oficial','Identidade oficial').replaceAll(' (minuta)</a>','</a>').replace('</head>',`<link rel="canonical" href="${site}"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="PAMPADASH — ECOSSISTEMA"><meta property="og:description" content="Diferentes ferramentas. Infinitas possibilidades!"><meta property="og:url" content="${site}"><meta property="og:image" content="${site}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>`)}
+export function productionLegal(html,{site,email,date},slug){return html.replace('MINUTA · NÃO VIGENTE',`Vigência: ${date}`).replace(' · Prévia</title>','</title>').replaceAll('<span data-contact>pendente de confirmação pelo responsável</span>',`<a href="mailto:${email}">${email}</a>`).replace('</head>',`<link rel="canonical" href="${site}${slug}/"></head>`)}

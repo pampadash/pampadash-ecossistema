@@ -1,0 +1,72 @@
+name: Publicação autorizada
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: URL HTTPS final do GitHub Pages, terminada em /
+        required: true
+        type: string
+      contact_email:
+        description: Canal público aprovado
+        required: true
+        type: string
+      effective_date:
+        description: Vigência aprovada (AAAA-MM-DD)
+        required: true
+        type: string
+      approved:
+        description: Confirmo autorização final, links, documentos e hospedagem
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ inputs.approved && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exigir CI aprovada no commit da tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA=$(git rev-parse HEAD)
+          COUNT=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${SHA}&branch=main&status=success&per_page=100" --jq '[.workflow_runs[] | select(.conclusion == "success" and .head_branch == "main")] | length')
+          test "$COUNT" -gt 0 || { echo 'CI aprovada na main obrigatória para o commit da tag.'; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run validate
+      - name: Verificar tag estável e preparar configuração
+        env:
+          SITE_URL: ${{ inputs.site_url }}
+          CONTACT_EMAIL: ${{ inputs.contact_email }}
+          EFFECTIVE_DATE: ${{ inputs.effective_date }}
+        run: |
+          node --input-type=module -e 'import {readFileSync,writeFileSync} from "node:fs"; const v=JSON.parse(readFileSync("package.json")).version; if(!/^\d+\.\d+\.\d+$/.test(v)||process.env.GITHUB_REF_NAME!=="v"+v)throw Error("Tag estável incompatível"); writeFileSync("release-config.json",JSON.stringify({siteUrl:process.env.SITE_URL,contactEmail:process.env.CONTACT_EMAIL,effectiveDate:process.env.EFFECTIVE_DATE,approved:true,linksVerified:true,legalApproved:true,hostApproved:true}));'
+      - run: npm run build:release && npm run check:release
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
