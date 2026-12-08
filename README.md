@@ -2,7 +2,7 @@
 
 Diferentes ferramentas. Infinitas possibilidades!
 
-Versão 1.0.0, preparada para lançamento. Catálogo local-first de ferramentas independentes, sem backend, contas, analytics ou dependências npm. Node 22+.
+Versão estável 1.0.0, publicada em 08/12/2026. [Acessar PAMPADASH](https://pampadash.github.io/pampadash-ecossistema/). Catálogo local-first de ferramentas independentes, sem backend, contas, analytics ou dependências npm. Node 22+.
 
 ```powershell
 npm run validate
@@ -20,7 +20,7 @@ Acesse http://127.0.0.1:5173/. A publicação está bloqueada para indexação n
 - PACKSTREE: https://packstree.pages.dev/
 - Complementar: CRONOSSOM https://cronossom.on.deploybase.dev/
 
-Os endereços constam de registros de deploy ou repositórios. Em 08/12/2026, a verificação local do responsável retornou HTTP 200 para os sete destinos; o responsável também confirmou a identidade visual dos destinos. A ordem do fluxo é sugerida. Favoritos e tema são locais; não há sincronização ou integração automática. Símbolo oficial PAMPADASH e os sete símbolos das aplicações preservados em SVG local, com tratamento monocromático apenas na apresentação. Favicon derivado com preferência do navegador. Hero 0.5.0 aprovada pelo responsável em 08/12/2026. Documentos, hospedagem, contato público, links e lançamento aprovados em 08/12/2026, condicionados à CI remota aprovada e ao custo zero. Publicação efetiva ainda pendente.
+Os endereços constam de registros de deploy ou repositórios. Em 08/12/2026, a verificação local do responsável retornou HTTP 200 para os sete destinos; o responsável também confirmou a identidade visual dos destinos. A ordem do fluxo é sugerida. Favoritos e tema são locais; não há sincronização ou integração automática. Símbolo oficial PAMPADASH e os sete símbolos das aplicações preservados em SVG local, com tratamento monocromático apenas na apresentação. Favicon derivado com preferência do navegador. Hero 0.5.0 aprovada pelo responsável em 08/12/2026. Documentos, hospedagem, contato público, links e lançamento aprovados em 08/12/2026, condicionados à CI remota aprovada e ao custo zero. Publicação efetiva e aceite final confirmados em 08/12/2026. [CI aprovada](https://github.com/pampadash/pampadash-ecossistema/actions/runs/48135552673) e [deploy aprovado](https://github.com/pampadash/pampadash-ecossistema/actions/runs/48138450624). Projeto encerrado, sujeito a manutenção futura.
 
 ## Abertura 0.5.0
 
