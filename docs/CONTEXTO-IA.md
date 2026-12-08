@@ -21,3 +21,7 @@ O responsável aprovou a estética 0.5.0 e autorizou avançar à candidata à pu
 ## Continuidade — 1.0.0 (08/12/2026)
 
 Responsável confirmou 22/22 testes, build estático e SEO da RC no Windows; sete endereços HTTP 200. Em seguida aprovou documentos jurídicos, identidade visual dos destinos, repositório público pampadash/pampadash-ecossistema, GitHub Pages, contato público yanveloso1611@gmail.com e lançamento, condicionado à CI aprovada e custo zero. A hero e oito SVGs permanecem intactos. Versão estável preparada; criação do repositório, push, CI, tag, release e deploy ainda não executados nesta etapa. Vigência na publicação efetiva.
+
+## Encerramento — 08/12/2026
+
+Versão estável 1.0.0 homologada no Windows (22/22 testes), repositório público sincronizado, commit `b9558e84a7bd2914e864c1bf09e9ea1bd224ab49`, CI #1 aprovada (48135552673), tag anotada v1.0.0 e release publicadas pelo responsável. O primeiro deploy foi bloqueado pela regra do ambiente github-pages, que inicialmente não aceitava tags; o responsável ajustou a configuração e reexecutou. Workflow 48138450624: build e deploy concluídos com sucesso. URL https://pampadash.github.io/pampadash-ecossistema/. Aceite final explícito do responsável em 08/12/2026; inspeção externa independente da URL indisponível. Projeto encerrado, sem alteração da tag ou da distribuição publicada. Futuras mudanças somente por nova decisão de manutenção.
