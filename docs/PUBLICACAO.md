@@ -1,6 +1,6 @@
 # Publicação — PAMPADASH
 
-Estado em 08/12/2026: código 1.0.0 preparado para lançamento. O responsável aprovou documentos, contato público, identidade dos sete destinos, nome e visibilidade do repositório, hospedagem, versão estável, tag, release e deploy, condicionados à CI aprovada e ao custo zero. GitHub Pages, repositório público `pampadash/pampadash-ecossistema`, URL esperada `https://pampadash.github.io/pampadash-ecossistema/` (ainda não publicada). Contato aprovado: `yanveloso1611@gmail.com`. Vigência: data efetiva da publicação. O portal é gratuito, não facilita transações comerciais no próprio site, e deve respeitar os termos e limites da plataforma. Não incluir dados reais ou credenciais no repositório.
+Estado em 08/12/2026: versão 1.0.0 publicada e encerrada. O responsável aprovou documentos, contato público, identidade dos sete destinos, nome e visibilidade do repositório, hospedagem, versão estável, tag, release e deploy, condicionados à CI aprovada e ao custo zero. GitHub Pages, repositório público `pampadash/pampadash-ecossistema`, URL pública `https://pampadash.github.io/pampadash-ecossistema/`. Contato aprovado: `yanveloso1611@gmail.com`. Vigência: data efetiva da publicação. O portal é gratuito, não facilita transações comerciais no próprio site, e deve respeitar os termos e limites da plataforma. Não incluir dados reais ou credenciais no repositório.
 
 ## Homologação antes de liberar
 
@@ -8,10 +8,14 @@ Estado em 08/12/2026: código 1.0.0 preparado para lançamento. O responsável a
 - [x] RC: `npm run check:links` (7/7 HTTP 200) e identidade visual dos destinos confirmada pelo responsável.
 - [x] Hero e minutas jurídicas aprovadas pelo responsável. Textos não substituem revisão profissional.
 - [x] Repositório, origem pretendida, contato, hospedagem gratuita e autorização final confirmados.
-- [ ] Validar código estável no Windows e revisar arquivos a versionar.
-- [ ] Criar repositório público e sincronizar main; CI remota bem-sucedida no exato commit estável.
-- [ ] Criar tag anotada v1.0.0, release e publicar via workflow manual.
-- [ ] Homologar URL pública, sete links, páginas jurídicas, busca, favoritos, tema, movimento reduzido, SEO e catálogo sem JavaScript.
+- [x] Validar código estável no Windows e revisar arquivos a versionar.
+- [x] Criar repositório público e sincronizar main; CI remota bem-sucedida no exato commit estável.
+- [x] Criar tag anotada v1.0.0, release e publicar via workflow manual.
+- [x] Aceite final da publicação pelo responsável (08/12/2026). Os testes automatizados e o workflow foram confirmados; a inspeção independente da URL pública não foi possível nesta sessão. Não há registro individual de cada teste funcional em produção.
+
+## Encerramento — 08/12/2026
+
+Commit estável `b9558e84a7bd2914e864c1bf09e9ea1bd224ab49`, tag anotada `v1.0.0` e release publicada pelo responsável. [CI técnica #1](https://github.com/pampadash/pampadash-ecossistema/actions/runs/48135552673) aprovada. [Publicação #1](https://github.com/pampadash/pampadash-ecossistema/actions/runs/48138450624) aprovada após ajuste da regra de tags do ambiente github-pages; build e deploy confirmados. Responsável confirmou conclusão e aprovação. Projeto encerrado nesta versão, aberto a manutenção futura mediante nova decisão. Nenhuma mudança no código publicado ou na tag.
 
 ## GitHub Pages
 
